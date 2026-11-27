@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PintoKarya — Etalase digital terkurasi produk UMKM terbaik Tanah Rencong (Aceh). Kopi Gayo, Kuliner Autentik, Kriya, dan Fesyen Etnik langsung dari produsen." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <!-- Cadangan CSP untuk hosting statis (sesuaikan tanpa 'unsafe-inline' saat dipisah ke file eksternal di produksi) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://placehold.co; connect-src 'self'; base-uri 'self'; form-action 'self';" />
+  <title>PintoKarya — Etalase Digital UMKM Terkurasi Tanah Rencong</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            emeraldDeep: '#14362B',
+            emeraldMid: '#1C4A3B',
+            emeraldLeaf: '#1E6F50',
+            pintoGold: '#C89B3C',
+            pintoGoldHover: '#B0852C',
+            charcoalPine: '#1E2421',
+            mutedSage: '#526059',
+            softBorder: '#E7E2D8',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- =========================================================
+       BAGIAN MODULAR: style.css (Gaya Kustom Modern Heritage)
+       ========================================================= -->
+  <style>
+    :root {
+      --bg-ivory: #FAF8F5;
+      --emerald-deep: #14362B;
+      --pinto-gold: #C89B3C;
+      --pinto-gold-hover: #B0852C;
+      --charcoal-pine: #1E2421;
+      --muted-sage: #526059;
+      --border-soft: #E7E2D8;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--charcoal-pine);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heritage {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Pola Halus Latar Hero Bergaya Ukiran Pinto Aceh */
+    .pinto-pattern {
+      background-image: radial-gradient(rgba(200, 155, 60, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(200, 155, 60, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Transisi Kartu Produk */
+    .product-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -10px rgba(20, 54, 43, 0.12);
+      border-color: rgba(200, 155, 60, 0.65);
+    }
+
+    /* Scrollbar Halus */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5CEBE;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C89B3C;
+    }
+
+    /* Area Cetak Penawaran PDF (@media print) */
+    #print-quotation-area {
+      display: none;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #print-quotation-area,
+      #print-quotation-area * {
+        visibility: visible !important;
+      }
+      #print-quotation-area {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #FFFFFF !important;
+        color: #1E2421 !important;
+        padding: 24px !important;
+      }
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pintoGold/30 selection:text-emeraldDeep">
+
+  <!-- =========================================================
+       NAVIGASI UTAMA (STICKY, MOBILE-FIRST)
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-emeraldDeep/95 backdrop-blur-md border-b border-pintoGold/25 text-ivory shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo PintoKarya dengan Ikon SVG Pinto Aceh -->
+        <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-pintoGold/15 border border-pintoGold/50 flex items-center justify-center group-hover:bg-pintoGold/25 transition">
+            <svg class="w-6 h-6 text-pintoGold" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 4C11.5 4 7 10.5 7 19V34H33V19C33 10.5 28.5 4 20 4Z" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M20 9.5C14.8 9.5 12 13.8 12 19.5V34H28V19.5C28 13.8 25.2 9.5 20 9.5Z" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M20 14L23.5 19.5L20 25L16.5 19.5L20 14Z" fill="currentColor"/>
+              <line x1="7" y1="34" x2="33" y2="34" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-heritage text-xl sm:text-2xl font-bold tracking-wide text-white block leading-none">PintoKarya</span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-pintoGold font-medium">Kurasi UMKM Aceh</span>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ivory/90" aria-label="Navigasi Utama">
+          <a href="#katalog" class="hover:text-pintoGold transition py-2">Katalog</a>
+          <a href="#direktori" class="hover:text-pintoGold transition py-2">Direktori UMKM</a>
+          <a href="#daftar-mitra" class="hover:text-pintoGold transition py-2">Daftar Mitra</a>
+          <button type="button" id="btn-open-deploy-desktop" class="hover:text-pintoGold transition py-2">Keamanan &amp; Deploy</button>
+        </nav>
+
+        <!-- Aksi Kanan: Keranjang Hampers + Tombol Menu Mobile -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button type="button" id="btn-open-hampers" class="relative inline-flex items-center gap-2 bg-pintoGold hover:bg-pintoGoldHover text-emeraldDeep font-semibold text-sm px-3.5 py-2.5 rounded-xl shadow-sm transition active:scale-95" aria-label="Buka Paket Hampers">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+            <span class="hidden sm:inline">Hampers &amp; PDF</span>
+            <span id="hampers-badge-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-emeraldDeep text-pintoGold rounded-full">0</span>
+          </button>
+
+          <button type="button" id="btn-mobile-menu" class="md:hidden p-2.5 rounded-xl border border-pintoGold/30 text-ivory hover:bg-emeraldMid transition" aria-label="Buka Menu Navigasi" aria-expanded="false">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Menu Mobile -->
+    <div id="mobile-menu-panel" class="hidden md:hidden bg-emeraldDeep border-t border-pintoGold/20 px-4 py-4 space-y-2">
+      <a href="#katalog" class="mobile-nav-link block px-4 py-3 rounded-xl text-ivory hover:bg-emeraldMid hover:text-pintoGold font-medium transition">Katalog Produk</a>
+      <a href="#direktori" class="mobile-nav-link block px-4 py-3 rounded-xl text-ivory hover:bg-emeraldMid hover:text-pintoGold font-medium transition">Direktori UMKM</a>
+      <a href="#daftar-mitra" class="mobile-nav-link block px-4 py-3 rounded-xl text-ivory hover:bg-emeraldMid hover:text-pintoGold font-medium transition">Daftar Mitra UMKM</a>
+      <button type="button" id="btn-open-deploy-mobile" class="w-full text-left px-4 py-3 rounded-xl text-pintoGold hover:bg-emeraldMid font-medium transition">Konfigurasi vercel.json &amp; Keamanan</button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION ("MODERN HERITAGE — ROYAL ATJEH")
+       ========================================================= -->
+  <section id="beranda" class="relative bg-emeraldDeep text-ivory pinto-pattern overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pintoGold/15 border border-pintoGold/40 text-pintoGold text-xs sm:text-sm font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-pintoGold animate-pulse"></span>
+            Gerbang Digital Produk Terkurasi Tanah Rencong
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+            Karya Autentik Aceh, <span class="text-pintoGold italic">Terkurasi</span> Langsung dari Tangan Pengrajin.
+          </h1>
+
+          <p class="text-base sm:text-lg text-ivory/80 max-w-2xl leading-relaxed">
+            Temukan kopi dataran tinggi Gayo, kuliner warisan, kriya ukir, hingga tenun etnik dengan jaminan legalitas Halal &amp; P-IRT. Pesan langsung via WhatsApp produsen atau susun paket hampers korporat dengan draf penawaran PDF instan.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#katalog" class="inline-flex items-center justify-center gap-2 bg-pintoGold hover:bg-pintoGoldHover text-emeraldDeep font-bold px-6 py-3.5 rounded-xl shadow-lg transition active:scale-95">
+              Jelajahi Katalog
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <button type="button" id="btn-hero-hampers" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-pintoGold/40 text-white font-semibold px-6 py-3.5 rounded-xl transition active:scale-95">
+              Buat Penawaran Hampers B2B
+            </button>
+          </div>
+
+          <!-- Statistik Ringkas -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg">
+            <div>
+              <p class="font-heritage text-2xl sm:text-3xl font-bold text-pintoGold">100%</p>
+              <p class="text-xs sm:text-sm text-ivory/75">Langsung Produsen</p>
+            </div>
+            <div>
+              <p class="font-heritage text-2xl sm:text-3xl font-bold text-pintoGold" id="stat-total-produk">8+</p>
+              <p class="text-xs sm:text-sm text-ivory/75">Karya Terkurasi</p>
+            </div>
+            <div>
+              <p class="font-heritage text-2xl sm:text-3xl font-bold text-pintoGold">Halal</p>
+              <p class="text-xs sm:text-sm text-ivory/75">&amp; P-IRT Terverifikasi</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ilustrasi Ornamen Pinto Aceh SVG Kanan -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-md bg-emeraldMid/70 border border-pintoGold/35 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-sm">
+            <svg viewBox="0 0 320 260" class="w-full h-auto" aria-label="Ilustrasi Ornamen Pinto Aceh">
+              <defs>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E5C16C"/>
+                  <stop offset="50%" stop-color="#C89B3C"/>
+                  <stop offset="100%" stop-color="#9A7222"/>
+                </linearGradient>
+              </defs>
+              <!-- Bingkai Luar -->
+              <rect x="12" y="12" width="296" height="236" rx="20" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.65"/>
+              <!-- Lengkungan Pinto Aceh -->
+              <path d="M160 32 C105 32 76 74 76 132 L76 226 L244 226 L244 132 C244 74 215 32 160 32 Z" fill="#14362B" stroke="url(#goldGrad)" stroke-width="3"/>
+              <path d="M160 50 C118 50 96 84 96 132 L96 226 L224 226 L224 132 C224 84 202 50 160 50 Z" fill="none" stroke="url(#goldGrad)" stroke-width="1.6" opacity="0.85"/>
+              <!-- Motif Bungong Jeumpa / Geometris Tengah -->
+              <circle cx="160" cy="118" r="28" fill="none" stroke="url(#goldGrad)" stroke-width="1.8"/>
+              <path d="M160 82 L172 118 L160 154 L148 118 Z" fill="url(#goldGrad)" opacity="0.9"/>
+              <path d="M124 118 L160 106 L196 118 L160 130 Z" fill="url(#goldGrad)" opacity="0.9"/>
+              <circle cx="160" cy="118" r="7" fill="#14362B" stroke="#E5C16C" stroke-width="2"/>
+              <!-- Ukiran Bawah -->
+              <line x1="96" y1="184" x2="224" y2="184" stroke="url(#goldGrad)" stroke-width="1.4" opacity="0.7"/>
+              <path d="M116 205 L130 194 L144 205 L158 194 L172 205 L186 194 L204 205" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <div class="mt-4 text-center">
+              <p class="font-heritage text-lg text-pintoGold font-semibold">Filosofi Pinto Aceh</p>
+              <p class="text-xs sm:text-sm text-ivory/80 mt-1">Simbol keterbukaan, keramahtamahan, dan ketelitian seni yang menghubungkan karya gampong ke panggung nasional.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PEMISAH ORNAMEN PINTO ACEH (SVG INLINE) -->
+  <div class="w-full bg-ivory py-5 flex items-center justify-center px-4" aria-hidden="true">
+    <div class="max-w-5xl w-full flex items-center gap-4">
+      <div class="h-px flex-1 bg-gradient-to-r from-transparent via-pintoGold/60 to-pintoGold"></div>
+      <svg class="w-12 h-6 text-pintoGold shrink-0" viewBox="0 0 64 24" fill="none">
+        <path d="M32 2L40 12L32 22L24 12L32 2Z" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="32" cy="12" r="3" fill="currentColor"/>
+        <path d="M8 12H20M44 12H56" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="h-px flex-1 bg-gradient-to-l from-transparent via-pintoGold/60 to-pintoGold"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       KATALOG & FILTER CEPAT
+       ========================================================= -->
+  <main id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-pintoGold">Etalase Terkurasi</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-emeraldDeep mt-1">Katalog Produk UMKM Aceh</h2>
+        <p class="text-mutedSage text-sm sm:text-base mt-1.5">Pilih produk autentik untuk oleh-oleh maupun paket hampers instansi Anda.</p>
+      </div>
+      <div id="catalog-count-label" class="text-sm font-medium text-mutedSage bg-white border border-softBorder px-4 py-2 rounded-xl self-start md:self-auto">
+        Menampilkan 0 produk
+      </div>
+    </div>
+
+    <!-- Bilah Pencarian & Filter Responsif -->
+    <div class="bg-white border border-softBorder rounded-2xl p-4 sm:p-5 shadow-sm mb-8 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <!-- Input Pencarian -->
+        <div class="md:col-span-5 relative">
+          <label for="search-input" class="sr-only">Cari produk atau UMKM</label>
+          <svg class="w-5 h-5 text-mutedSage absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input type="text" id="search-input" maxlength="80" placeholder="Cari kopi gayo, songket, kue timphan, UMKM..." class="w-full pl-11 pr-4 py-3 rounded-xl border border-softBorder bg-ivory/60 text-charcoalPine placeholder-mutedSage/70 text-sm focus:outline-none focus:ring-2 focus:ring-pintoGold/60 focus:border-pintoGold transition" />
+        </div>
+
+        <!-- Filter Kategori -->
+        <div class="md:col-span-3">
+          <label for="filter-category" class="sr-only">Filter Kategori</label>
+          <select id="filter-category" class="w-full px-3.5 py-3 rounded-xl border border-softBorder bg-ivory/60 text-charcoalPine text-sm font-medium focus:outline-none focus:ring-2 focus:ring-pintoGold/60 focus:border-pintoGold">
+            <option value="Semua">Semua Kategori</option>
+            <option value="Kopi & Minuman">Kopi &amp; Minuman</option>
+            <option value="Kuliner">Kuliner</option>
+            <option value="Kriya">Kriya</option>
+            <option value="Fesyen">Fesyen</option>
+          </select>
+        </div>
+
+        <!-- Filter Kabupaten/Kota -->
+        <div class="md:col-span-3">
+          <label for="filter-region" class="sr-only">Filter Kabupaten atau Kota di Aceh</label>
+          <select id="filter-region" class="w-full px-3.5 py-3 rounded-xl border border-softBorder bg-ivory/60 text-charcoalPine text-sm font-medium focus:outline-none focus:ring-2 focus:ring-pintoGold/60 focus:border-pintoGold">
+            <option value="Semua">Semua Kab/Kota Aceh</option>
+            <option value="Aceh Tengah">Aceh Tengah (Gayo)</option>
+            <option value="Banda Aceh">Banda Aceh</option>
+            <option value="Aceh Besar">Aceh Besar</option>
+            <option value="Pidie">Pidie</option>
+            <option value="Aceh Selatan">Aceh Selatan</option>
+            <option value="Sabang">Sabang</option>
+          </select>
+        </div>
+
+        <!-- Tombol Reset Filter -->
+        <div class="md:col-span-1">
+          <button type="button" id="btn-reset-filter" class="w-full h-full py-3 px-3 rounded-xl border border-softBorder hover:border-pintoGold text-mutedSage hover:text-emeraldDeep text-sm font-semibold transition" title="Reset Filter">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Chip Filter Cepat Kategori -->
+      <div id="category-chips" class="flex flex-wrap gap-2 pt-1" role="group" aria-label="Filter Cepat Kategori"></div>
+    </div>
+
+    <!-- Grid Kartu Produk -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-14 px-4 bg-white border border-softBorder rounded-2xl">
+      <p class="font-heritage text-xl font-bold text-emeraldDeep">Produk tidak ditemukan</p>
+      <p class="text-sm text-mutedSage mt-1">Coba ubah kata kunci pencarian atau reset filter wilayah dan kategori.</p>
+      <button type="button" id="btn-empty-reset" class="mt-4 bg-pintoGold hover:bg-pintoGoldHover text-emeraldDeep font-semibold text-sm px-5 py-2.5 rounded-xl transition">Tampilkan Semua Produk</button>
+    </div>
+  </main>
+
+  <!-- PEMISAH ORNAMEN -->
+  <div class="w-full bg-ivory py-4 flex items-center justify-center px-4" aria-hidden="true">
+    <div class="max-w-5xl w-full flex items-center gap-4">
+      <div class="h-px flex-1 bg-gradient-to-r from-transparent via-pintoGold/50 to-pintoGold"></div>
+      <span class="text-pintoGold text-xs font-semibold tracking-[0.25em] uppercase">Mitra Pengrajin</span>
+      <div class="h-px flex-1 bg-gradient-to-l from-transparent via-pintoGold/50 to-pintoGold"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DIREKTORI PROFIL UMKM ACEH
+       ========================================================= -->
+  <section id="direktori" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div class="max-w-2xl mb-8">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-pintoGold">Langsung dari Gampong &amp; Kota</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-emeraldDeep mt-1">Direktori Profil UMKM Mitra</h2>
+      <p class="text-mutedSage text-sm sm:text-base mt-1.5">Kenali produsen lokal di balik setiap karya. Klik nama UMKM untuk menyaring katalog berdasarkan karya mereka.</p>
+    </div>
+
+    <div id="umkm-directory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- =========================================================
+       FORMULIR PENDAFTARAN MITRA UMKM (VALIDASI KETAT & ANTI-XSS)
+       ========================================================= -->
+  <section id="daftar-mitra" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="bg-white border border-softBorder rounded-3xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
+      <!-- Kolom Info Kiri -->
+      <div class="lg:col-span-5 bg-emeraldDeep text-ivory p-8 sm:p-10 pinto-pattern flex flex-col justify-between">
+        <div class="space-y-4">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-pintoGold">Bergabung Bersama Kami</span>
+          <h2 class="text-3xl font-bold text-white leading-snug">Daftarkan UMKM Anda ke Etalase PintoKarya</h2>
+          <p class="text-sm text-ivory/80 leading-relaxed">
+            Khusus pelaku usaha mikro, kecil, dan menengah asal Provinsi Aceh. Dapatkan profil digital profesional, akses pasar korporat/hampers, serta koneksi langsung ke pembeli tanpa komisi perantara.
+          </p>
+          <ul class="space-y-2.5 pt-2 text-sm text-ivory/90">
+            <li class="flex items-start gap-2.5">
+              <span class="text-pintoGold font-bold">&#10003;</span>
+              <span>Kurasi kualitas produk &amp; storytelling budaya gratis</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-pintoGold font-bold">&#10003;</span>
+              <span>Terhubung langsung ke WhatsApp resmi usaha Anda</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-pintoGold font-bold">&#10003;</span>
+              <span>Peluang masuk katalog hampers instansi &amp; hotel</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Daftar Pendaftar Terbaru (Dirender via textContent) -->
+        <div class="mt-8 pt-6 border-t border-white/15">
+          <p class="text-xs uppercase tracking-wider text-pintoGold font-semibold mb-2">Pengajuan Mitra Tersimpan (Sesi Ini)</p>
+          <div id="registered-mitra-list" class="space-y-2 text-xs text-ivory/85">
+            <p class="italic text-ivory/60">Belum ada pengajuan baru pada sesi ini.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom Form Kanan -->
+      <div class="lg:col-span-7 p-6 sm:p-10">
+        <form id="mitra-form" novalidate class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="mitra-brand" class="block text-xs font-semibold text-charcoalPine uppercase tracking-wider mb-1.5">Nama Usaha / Brand *</label>
+              <input type="text" id="mitra-brand" required minlength="3" maxlength="60" placeholder="Contoh: Kopi Gayo Sejahtera" class="w-full px-4 py-3 rounded-xl border border-softBorder bg-ivory/50 text-sm focus:outline-none focus:ring-2 focus:ring-pintoGold/60 focus:border-pintoGold" />
+              <p id="err-brand" class="text-xs text-red-600 mt-1 hidden"></p>
+            </div>
+            <div>
+              <label for="mitra-owner" class="block text-xs font-semibold text-charcoalPine uppercase tracking-wider mb-1.5">Nama Pemilik *</label>
+              <input type="text" id="mitra-owner" required minlength="3" maxlength="50" placeholder="Contoh: Cut Nadia Putri" class="w-full px-4 py-3 rounded-xl border border-softBorder bg-ivory/50 text-sm focus:outline-none focus:ring-2 focus:ring-pintoGold/60 focus:border-pintoGold" />
+              <p id="err-owner" class="text-xs text-red-600 mt-1 hidden"></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="mitra-region" class="block text-xs font-semibold text-charcoalPine uppercase tracking-wider mb-1.5">Kabupaten / Kota Asal *</label>
+              <select id="mitra-region" required class="w-full px-4 py-3 rounded-xl border border-softBorder bg-ivory/50 text-sm focus:outline-none focus:ring-2 focus:ring-pintoGold/60 focus:border-pintoGold">
+                <option value="">-- Pilih Wilayah Aceh --</option>
+                <option value="Banda Aceh">Banda Aceh</option>
+                <option value="Aceh Tengah">Aceh Tengah</option>
+                <option value="Aceh Besar">Aceh Besar</option>
+                <option value="Pidie">Pidie</option>
+                <option value="Aceh Selatan">Aceh Selatan</option>
+                <option value="Sabang">Sabang</option>
+                <option value="Lhokseumawe">Lhokseumawe</option>
+              </select>
+              <p id="err-region" class="text-xs text-red-600 mt-1 hidden"></p>
+            </div>
+            <div>
+              <label for="mitra-category" class="block text-xs font-semibold text-charcoalPine uppercase tracking-wider mb-1.5">Kategori Utama *</label>
+              <select id="mitra-category" required class="w-full px-4 py-3 rounded-xl border border-softBorder bg-ivory/50 text-sm focus:outline-none focus:ring-2 focus:ring-pintoGold/60 focus:border-pintoGold">
+                <option value="">-- Pilih Kategori --</option>
+                <option value="Kopi & Minuman">Kopi &amp; Minuman</option>
+                <option value="Kuliner">Kuliner</option>
+                <option value="Kriya">Kriya</option>
+                <option value="Fesyen">Fesyen</option>
+              </select>
+              <p id="err-category" class="text-xs text-red-600 mt-1 hidden"></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="mitra-wa" class="block text-xs font-semibold text-charcoalPine uppercase tracking-wider mb-1.5">Nomor WhatsApp Aktif *</label>
+              <input type="tel" id="mitra-wa" required maxlength="16" placeholder="081234567890 atau 62812..." class="w-full px-4 py-3 rounded-xl border border-softBorder bg-ivory/50 text-sm focus:outline-none focus:ring-2 focus:ring-pintoGold/60 focus:border-pintoGold" />
+              <p id="err-wa" class="text-xs text-red-600 mt-1 hidden"></p>
+            </div>
+            <div>
+              <label for="mitra-legal" class="block text-xs font-semibold text-charcoalPine uppercase tracking-wider mb-1.5">Legalitas Dimiliki</label>
+              <input type="text" id="mitra-legal" maxlength="50" placeholder="Halal MUI, P-IRT, NIB" class="w-full px-4 py-3 rounded-xl border border-softBorder bg-ivory/50 text-sm focus:outline-none focus:ring-2 focus:ring-pintoGold/60 focus:border-pintoGold" />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="mitra-story" class="block text-xs font-semibold text-charcoalPine uppercase tracking-wider">Kisah Singkat &amp; Keunggulan Produk *</label>
+              <span id="story-char-count" class="text-xs text-mutedSage">0 / 280</span>
+            </div>
+            <textarea id="mitra-story" rows="3" required minlength="20" maxlength="280" placeholder="Ceritakan asal-usul bahan, tradisi pembuatan, atau filosofi produk Anda..." class="w-full px-4 py-3 rounded-xl border border-softBorder bg-ivory/50 text-sm focus:outline-none focus:ring-2 focus:ring-pintoGold/60 focus:border-pintoGold resize-none"></textarea>
+            <p id="err-story" class="text-xs text-red-600 mt-1 hidden"></p>
+          </div>
+
+          <button type="submit" class="w-full bg-pintoGold hover:bg-pintoGoldHover text-emeraldDeep font-bold py-3.5 px-6 rounded-xl shadow-md transition active:scale-[0.99]">
+            Kirim Pengajuan Mitra Kurasi
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER ROYAL ATJEH
+       ========================================================= -->
+  <footer class="bg-emeraldDeep text-ivory border-t border-pintoGold/30 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <span class="font-heritage text-2xl font-bold text-white">PintoKarya</span>
+          <p class="text-sm text-ivory/75 mt-2 leading-relaxed">
+            Etalase digital terkurasi yang mengangkat kualitas, legalitas, dan cerita budaya UMKM Tanah Rencong ke pasar nasional &amp; korporat.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-heritage text-lg font-semibold text-pintoGold mb-3">Navigasi Cepat</h3>
+          <ul class="space-y-2 text-sm text-ivory/80">
+            <li><a href="#katalog" class="hover:text-pintoGold transition">Katalog Terkurasi</a></li>
+            <li><a href="#direktori" class="hover:text-pintoGold transition">Direktori UMKM Aceh</a></li>
+            <li><a href="#daftar-mitra" class="hover:text-pintoGold transition">Pendaftaran Mitra</a></li>
+            <li><button type="button" id="btn-footer-hampers" class="hover:text-pintoGold transition">Generator Penawaran Hampers PDF</button></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-heritage text-lg font-semibold text-pintoGold mb-3">Keamanan &amp; Produksi</h3>
+          <p class="text-xs text-ivory/75 leading-relaxed mb-3">
+            Dibangun dengan standar Anti-XSS (`textContent`), Zero Secrets, serta konfigurasi 6 Header Keamanan + 2 Isolasi Lintas-Origin untuk Vercel.
+          </p>
+          <button type="button" id="btn-footer-deploy" class="inline-flex items-center gap-2 text-xs font-semibold bg-white/10 hover:bg-white/15 border border-pintoGold/40 text-pintoGold px-4 py-2.5 rounded-xl transition">
+            Lihat &amp; Salin Konfigurasi vercel.json
+          </button>
+        </div>
+      </div>
+      <div class="border-t border-white/15 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ivory/60">
+        <p>&copy; 2026 PintoKarya Aceh. Seluruh hak cipta dilindungi.</p>
+        <p>Dirancang dengan semangat Modern Heritage — Royal Atjeh.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL DETAIL PRODUK & STORYTELLING BUDAYA
+       ========================================================= -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoalPine/70 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+    <div class="bg-white border border-softBorder rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl my-auto">
+      <div class="flex items-center justify-between px-6 py-4 bg-emeraldDeep text-white">
+        <div class="flex items-center gap-2">
+          <span id="modal-product-category" class="text-xs font-semibold uppercase tracking-wider text-pintoGold"></span>
+          <span class="text-white/40">&bull;</span>
+          <span id="modal-product-region" class="text-xs text-ivory/85"></span>
+        </div>
+        <button type="button" id="btn-close-product-modal" class="p-2 rounded-xl hover:bg-white/10 text-ivory transition" aria-label="Tutup Detail Produk">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 max-h-[82vh] overflow-y-auto space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <!-- Visual Produk -->
+          <div class="md:col-span-5">
+            <div id="modal-product-visual" class="w-full aspect-square rounded-2xl border border-softBorder bg-ivory flex items-center justify-center p-4 overflow-hidden"></div>
+            <div id="modal-product-badges" class="flex flex-wrap gap-1.5 mt-3"></div>
+          </div>
+
+          <!-- Info Utama -->
+          <div class="md:col-span-7 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 id="modal-product-title" class="font-heritage text-2xl sm:text-3xl font-bold text-emeraldDeep"></h3>
+              <p class="text-sm text-mutedSage mt-1">
+                Karya: <strong id="modal-product-umkm" class="text-charcoalPine"></strong>
+              </p>
+
+              <!-- Harga Ritel & Grosir -->
+              <div class="grid grid-cols-2 gap-3 mt-4">
+                <div class="bg-ivory border border-softBorder rounded-xl p-3">
+                  <span class="text-[11px] uppercase tracking-wider text-mutedSage font-semibold block">Harga Ritel</span>
+                  <span id="modal-price-retail" class="text-lg font-bold text-emeraldDeep"></span>
+                </div>
+                <div class="bg-pintoGold/10 border border-pintoGold/40 rounded-xl p-3">
+                  <span id="modal-wholesale-min" class="text-[11px] uppercase tracking-wider text-emeraldDeep font-semibold block">Grosir</span>
+                  <span id="modal-price-wholesale" class="text-lg font-bold text-emeraldDeep"></span>
+                </div>
+              </div>
+
+              <!-- Spesifikasi -->
+              <div class="mt-4 space-y-1.5 text-sm text-charcoalPine">
+                <p><span class="text-mutedSage">Berat Bersih:</span> <strong id="modal-weight"></strong></p>
+                <p><span class="text-mutedSage">Spesifikasi:</span> <span id="modal-spec"></span></p>
+                <p><span class="text-mutedSage">Minat Pembeli:</span> <strong id="modal-clicks" class="text-emeraldLeaf"></strong></p>
+              </div>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+              <button type="button" id="btn-modal-wa" class="flex-1 inline-flex items-center justify-center gap-2 bg-emeraldLeaf hover:bg-emeraldDeep text-white font-semibold text-sm py-3 px-4 rounded-xl transition active:scale-95">
+                Pesan via WhatsApp
+              </button>
+              <button type="button" id="btn-modal-add-hampers" class="flex-1 inline-flex items-center justify-center gap-2 bg-pintoGold hover:bg-pintoGoldHover text-emeraldDeep font-bold text-sm py-3 px-4 rounded-xl transition active:scale-95">
+                + Paket Hampers
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kisah di Balik Karya (Storytelling Budaya) -->
+        <div class="bg-ivory border-l-4 border-pintoGold rounded-r-2xl p-5">
+          <h4 class="font-heritage text-lg font-bold text-emeraldDeep flex items-center gap-2">
+            Kisah di Balik Karya
+          </h4>
+          <p id="modal-story" class="text-sm text-charcoalPine/90 leading-relaxed mt-2"></p>
+        </div>
+
+        <!-- Profil Singkat UMKM -->
+        <div class="bg-white border border-softBorder rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-pintoGold font-bold">Profil Produsen</p>
+            <p id="modal-umkm-bio" class="text-sm text-mutedSage mt-0.5"></p>
+          </div>
+          <span id="modal-umkm-location" class="text-xs font-semibold bg-ivory border border-softBorder px-3 py-1.5 rounded-lg text-emeraldDeep shrink-0 self-start sm:self-center"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL KERANJANG HAMPERS & GENERATOR PENAWARAN PDF
+       ========================================================= -->
+  <div id="hampers-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoalPine/70 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="hampers-modal-title">
+    <div class="bg-white border border-softBorder rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl my-auto">
+      <div class="flex items-center justify-between px-6 py-4 bg-emeraldDeep text-white">
+        <div>
+          <h3 id="hampers-modal-title" class="font-heritage text-xl font-bold">Keranjang Hampers &amp; Penawaran PDF</h3>
+          <p class="text-xs text-ivory/75">Khusus pengadaan instansi, hotel, korporat, atau paket oleh-oleh besar</p>
+        </div>
+        <button type="button" id="btn-close-hampers" class="p-2 rounded-xl hover:bg-white/10 text-ivory transition" aria-label="Tutup Keranjang Hampers">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 max-h-[82vh] overflow-y-auto space-y-6">
+        <!-- Daftar Item Hampers -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-sm font-bold uppercase tracking-wider text-emeraldDeep">Produk Terpilih</h4>
+            <button type="button" id="btn-clear-hampers" class="text-xs font-semibold text-red-600 hover:underline">Kosongkan Paket</button>
+          </div>
+          <div id="hampers-items-container" class="space-y-3"></div>
+        </div>
+
+        <!-- Ringkasan Harga & Berat -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-ivory border border-softBorder rounded-2xl p-4">
+          <div>
+            <span class="text-xs text-mutedSage uppercase tracking-wider font-semibold">Total Estimasi Harga</span>
+            <p id="hampers-total-price" class="font-heritage text-2xl font-bold text-emeraldDeep mt-0.5">Rp 0</p>
+            <p class="text-[11px] text-emeraldLeaf mt-0.5">*Otomatis menggunakan harga grosir jika memenuhi minimal qty</p>
+          </div>
+          <div class="sm:text-right">
+            <span class="text-xs text-mutedSage uppercase tracking-wider font-semibold">Estimasi Total Berat Paket</span>
+            <p id="hampers-total-weight" class="font-heritage text-2xl font-bold text-emeraldDeep mt-0.5">0,00 kg</p>
+            <p class="text-[11px] text-mutedSage mt-0.5">Belum termasuk kemasan boks kayu/ekspedisi</p>
+          </div>
+        </div>
+
+        <!-- Data Instansi / Pemesan untuk PDF -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="quote-org" class="block text-xs font-semibold text-charcoalPine uppercase tracking-wider mb-1.5">Nama Instansi / Pemesan *</label>
+            <input type="text" id="quote-org" maxlength="80" placeholder="Contoh: PT Bank Aceh Syariah / Dinas Pariwisata" class="w-full px-3.5 py-2.5 rounded-xl border border-softBorder bg-ivory/50 text-sm focus:outline-none focus:ring-2 focus:ring-pintoGold/60" />
+          </div>
+          <div>
+            <label for="quote-contact" class="block text-xs font-semibold text-charcoalPine uppercase tracking-wider mb-1.5">Nama PIC &amp; Kontak</label>
+            <input type="text" id="quote-contact" maxlength="70" placeholder="Contoh: Bapak Teuku Faisal (0812...)" class="w-full px-3.5 py-2.5 rounded-xl border border-softBorder bg-ivory/50 text-sm focus:outline-none focus:ring-2 focus:ring-pintoGold/60" />
+          </div>
+        </div>
+
+        <!-- Tombol Cetak PDF & WA -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <button type="button" id="btn-print-pdf" class="flex-1 bg-pintoGold hover:bg-pintoGoldHover text-emeraldDeep font-bold py-3.5 px-5 rounded-xl shadow-md transition active:scale-95">
+            Cetak / Simpan Penawaran PDF
+          </button>
+          <button type="button" id="btn-hampers-wa" class="flex-1 bg-emeraldDeep hover:bg-emeraldMid text-white font-semibold py-3.5 px-5 rounded-xl transition active:scale-95">
+            Konsultasi Hampers via WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL KONFIGURASI KEAMANAN & VERCEL.JSON
+       ========================================================= -->
+  <div id="deploy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoalPine/70 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="deploy-modal-title">
+    <div class="bg-white border border-softBorder rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl my-auto">
+      <div class="flex items-center justify-between px-6 py-4 bg-emeraldDeep text-white">
+        <h3 id="deploy-modal-title" class="font-heritage text-xl font-bold">Konfigurasi vercel.json (6 + 2 Security Headers)</h3>
+        <button type="button" id="btn-close-deploy" class="p-2 rounded-xl hover:bg-white/10 text-ivory transition" aria-label="Tutup Modal Konfigurasi">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <p class="text-xs sm:text-sm text-mutedSage leading-relaxed">
+          Simpan konfigurasi di bawah sebagai file <strong class="text-emeraldDeep">vercel.json</strong> di root repository GitHub Anda saat memisahkan berkas <code class="bg-ivory px-1.5 py-0.5 rounded">index.html</code>, <code class="bg-ivory px-1.5 py-0.5 rounded">style.css</code>, dan <code class="bg-ivory px-1.5 py-0.5 rounded">app.js</code>. Header ini menerapkan CSP ketat tanpa <code>'unsafe-eval'</code> maupun <code>'unsafe-inline'</code>, HSTS 2 tahun, dan isolasi lintas-origin.
+        </p>
+        <pre id="vercel-json-preview" class="bg-charcoalPine text-ivory text-xs p-4 rounded-2xl overflow-x-auto leading-relaxed font-mono"></pre>
+        <button type="button" id="btn-copy-vercel" class="w-full bg-pintoGold hover:bg-pintoGoldHover text-emeraldDeep font-bold py-3 rounded-xl transition active:scale-95">
+          Salin Konfigurasi vercel.json
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       AREA KHUSUS CETAK PENAWARAN PDF (@media print)
+       ========================================================= -->
+  <section id="print-quotation-area" aria-hidden="true">
+    <div style="border-bottom: 3px solid #14362B; padding-bottom: 14px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end;">
+      <div>
+        <h1 style="font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: #14362B; margin: 0;">PintoKarya Aceh</h1>
+        <p style="font-size: 12px; color: #526059; margin: 4px 0 0;">Etalase Digital Terkurasi UMKM Tanah Rencong &bull; Banda Aceh</p>
+      </div>
+      <div style="text-align: right; font-size: 12px;">
+        <p style="font-weight: 700; color: #14362B; margin: 0;">DRAF PENAWARAN HAMPERS</p>
+        <p id="print-doc-no" style="margin: 2px 0 0; color: #526059;"></p>
+        <p id="print-doc-date" style="margin: 2px 0 0; color: #526059;"></p>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 16px; font-size: 13px;">
+      <p style="margin: 2px 0;"><strong>Kepada Yth:</strong> <span id="print-org-name"></span></p>
+      <p style="margin: 2px 0;"><strong>PIC / Kontak:</strong> <span id="print-pic-name"></span></p>
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 18px;">
+      <thead>
+        <tr style="background-color: #14362B; color: #FFFFFF;">
+          <th style="padding: 8px; text-align: left; border: 1px solid #14362B;">No</th>
+          <th style="padding: 8px; text-align: left; border: 1px solid #14362B;">Nama Produk &amp; UMKM</th>
+          <th style="padding: 8px; text-align: center; border: 1px solid #14362B;">Qty</th>
+          <th style="padding: 8px; text-align: right; border: 1px solid #14362B;">Harga Satuan</th>
+          <th style="padding: 8px; text-align: right; border: 1px solid #14362B;">Berat (kg)</th>
+          <th style="padding: 8px; text-align: right; border: 1px solid #14362B;">Subtotal</th>
+        </tr>
+      </thead>
+      <tbody id="print-table-body"></tbody>
+    </table>
+
+    <div style="display: flex; justify-content: flex-end; margin-bottom: 24px;">
+      <div style="width: 280px; border: 1px solid #E7E2D8; padding: 12px; border-radius: 8px; font-size: 13px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+          <span>Total Berat Estimasi:</span>
+          <strong id="print-total-weight"></strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 15px; color: #14362B; border-top: 1px solid #E7E2D8; padding-top: 6px;">
+          <strong>Total Estimasi:</strong>
+          <strong id="print-total-price"></strong>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size: 11px; color: #526059; border-top: 1px dashed #C89B3C; padding-top: 10px;">
+      <p style="margin: 0;">Catatan: Draf penawaran ini dihasilkan secara otomatis melalui portal PintoKarya. Harga grosir berlaku sesuai kuantitas minimal tiap produk dan belum termasuk ongkos kirim.</p>
+    </div>
+  </section>
+
+  <!-- NOTIFIKASI TOAST (PENGGANTI ALERT) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none" aria-live="polite"></div>
+
+  <!-- =========================================================
+       BAGIAN MODULAR: app.js (Logika Interaktif Aman Anti-XSS)
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------
+         1. DATA KURASI UMKM & PRODUK ACEH
+         ------------------------------------------------------- */
+      const UMKM_LIST = [
+        {
+          id: 'umkm-gayo-alam',
+          name: 'Koperasi Kopi Gayo Alam',
+          region: 'Aceh Tengah',
+          gampong: 'Gampong Bebesen, Takengon',
+          since: '2016',
+          specialty: 'Arabika Specialty & Wine Coffee',
+          wa: '6281269001101',
+          bio: 'Dikelola 45 petani kopi dataran tinggi Gayo (1.500 mdpl) dengan proses pascapanen organik dan sangrai presisi.'
+        },
+        {
+          id: 'umkm-dapoer-cut',
+          name: 'Dapoer Cut Nyak',
+          region: 'Banda Aceh',
+          gampong: 'Gampong Peunayong, Banda Aceh',
+          since: '2018',
+          specialty: 'Kuliner Warisan & Oleh-oleh Kering',
+          wa: '6281269002202',
+          bio: 'Usaha kuliner keluarga yang melestarikan resep rempah Aceh klasik dalam kemasan vakum modern tahan kirim nasional.'
+        },
+        {
+          id: 'umkm-tenun-nyak',
+          name: 'Galeri Tenun Nyak Mu',
+          region: 'Aceh Besar',
+          gampong: 'Gampong Miruk Taman, Krueng Barona Jaya',
+          since: '2012',
+          specialty: 'Songket & Sulam Kasab Emas',
+          wa: '6281269003303',
+          bio: 'Sanggar pemberdayaan perempuan penenun songket bermotif Pinto Aceh dan Bungong Jeumpa menggunakan alat tenun bukan mesin.'
+        },
+        {
+          id: 'umkm-kriya-pinto',
+          name: 'Kriya Ukir Rencong Emas',
+          region: 'Pidie',
+          gampong: 'Gampong Lampoh Saka, Sigli',
+          since: '2015',
+          specialty: 'Kriya Kayu, Tas Bordir & Suvenir',
+          wa: '6281269004404',
+          bio: 'Pengrajin suvenir etnik dan tas bordir khas Aceh yang kerap menjadi mitra pengadaan cendera mata instansi pemerintah.'
+        },
+        {
+          id: 'umkm-pala-tapaktuan',
+          name: 'Pala Lestari Tapaktuan',
+          region: 'Aceh Selatan',
+          gampong: 'Gampong Lhok Bengkuang, Tapaktuan',
+          since: '2019',
+          specialty: 'Sirup & Olahan Buah Pala Asli',
+          wa: '6281269005505',
+          bio: 'Mengolah buah pala unggulan pesisir Aceh Selatan menjadi sirup segar, manisan, dan minyak atsiri berstandar P-IRT.'
+        },
+        {
+          id: 'umkm-bakpia-sabang',
+          name: 'Rumah Kue Weh Sabang',
+          region: 'Sabang',
+          gampong: 'Gampong Kuta Ateuh, Sabang',
+          since: '2017',
+          specialty: 'Kue Tradisional & Oleh-oleh Pulau Weh',
+          wa: '6281269006606',
+          bio: 'Produsen oleh-oleh khas ujung barat Nusantara dengan bahan baku lokal pilihan tanpa pengawet buatan.'
+        }
+      ];
+
+      const PRODUCTS = [
+        {
+          id: 'prd-01',
+          name: 'Kopi Arabika Gayo Wine Process 250g',
+          category: 'Kopi & Minuman',
+          region: 'Aceh Tengah',
+          umkmId: 'umkm-gayo-alam',
+          priceRetail: 95000,
+          priceWholesale: 78000,
+          minWholesale: 10,
+          weightGram: 280,
+          spec: 'Single Origin 1.550 mdpl, Medium Roast, Biji / Bubuk Halus',
+          badges: ['Halal', 'P-IRT', 'Siap Grosir'],
+          story: 'Dipetik selektif dari ceri merah di lereng Takengon lalu difermentasi alami selama 21 hari di bawah sinar matahari Gayo, menghasilkan aroma buah beri yang lembut dan manis alami tanpa alkohol.',
+          visualType: 'coffee',
+          accent: '#5C3A21',
+          baseClicks: 14
+        },
+        {
+          id: 'prd-02',
+          name: 'Keumamah Ikan Kayu Bumbu Sunti 250g',
+          category: 'Kuliner',
+          region: 'Banda Aceh',
+          umkmId: 'umkm-dapoer-cut',
+          priceRetail: 65000,
+          priceWholesale: 54000,
+          minWholesale: 12,
+          weightGram: 300,
+          spec: 'Kemasan Vakum Retort, Tahan 3 Bulan Suhu Ruang, Siap Saji',
+          badges: ['Halal', 'P-IRT', 'Siap Grosir'],
+          story: 'Warisan logistik maritim dan pejuang Aceh masa lampau. Ikan tongkol pilihan direbus, diasap, lalu dimasak bersama asam sunti (belimbing wuluh kering) dan daun kari hingga kering harum.',
+          visualType: 'culinary',
+          accent: '#9C4221',
+          baseClicks: 11
+        },
+        {
+          id: 'prd-03',
+          name: 'Selendang Songket Motif Pinto Aceh',
+          category: 'Fesyen',
+          region: 'Aceh Besar',
+          umkmId: 'umkm-tenun-nyak',
+          priceRetail: 385000,
+          priceWholesale: 335000,
+          minWholesale: 5,
+          weightGram: 350,
+          spec: 'Tenun ATBM Benang Sutra Sintetis & Emas, Ukuran 200 x 55 cm',
+          badges: ['100% Handmade', 'Siap Grosir'],
+          story: 'Setiap helai benang emas ditenun tangan selama 10 hari kerja. Motif Pinto Aceh melambangkan pintu keramahtamahan dan keluhuran budi masyarakat Aceh dalam menyambut tamu kehormatan.',
+          visualType: 'fashion',
+          accent: '#14362B',
+          baseClicks: 18
+        },
+        {
+          id: 'prd-04',
+          name: 'Tas Clutch Bordir Kasab Bungong Jeumpa',
+          category: 'Kriya',
+          region: 'Pidie',
+          umkmId: 'umkm-kriya-pinto',
+          priceRetail: 175000,
+          priceWholesale: 145000,
+          minWholesale: 10,
+          weightGram: 260,
+          spec: 'Kain Beludru Premium, Sulam Benang Emas, Rantai Lepas-Pasang',
+          badges: ['100% Handmade', 'Siap Grosir'],
+          story: 'Terinspirasi dari bunga cempaka (Bungong Jeumpa) yang menjadi kebanggaan Tanah Rencong. Sulaman kasab dikerjakan teliti oleh pengrajin ibu-ibu Gampong Lampoh Saka.',
+          visualType: 'craft',
+          accent: '#8B5E3C',
+          baseClicks: 9
+        },
+        {
+          id: 'prd-05',
+          name: 'Sirup Buah Pala Asli Tapaktuan 500ml',
+          category: 'Kopi & Minuman',
+          region: 'Aceh Selatan',
+          umkmId: 'umkm-pala-tapaktuan',
+          priceRetail: 48000,
+          priceWholesale: 39000,
+          minWholesale: 12,
+          weightGram: 650,
+          spec: 'Botol Kaca Food-Grade, Sari Daging Pala Murni & Gula Tebu',
+          badges: ['Halal', 'P-IRT', 'Siap Grosir'],
+          story: 'Aceh Selatan dikenal sebagai negeri pala sejak abad ke-17. Sari buah pala segar dimasak perlahan untuk menjaga keharuman rempah yang menyegarkan sekaligus menghangatkan tubuh.',
+          visualType: 'syrup',
+          accent: '#B0852C',
+          baseClicks: 7
+        },
+        {
+          id: 'prd-06',
+          name: 'Plakat Meja Ukiran Kayu Pinto Aceh',
+          category: 'Kriya',
+          region: 'Pidie',
+          umkmId: 'umkm-kriya-pinto',
+          priceRetail: 210000,
+          priceWholesale: 175000,
+          minWholesale: 15,
+          weightGram: 480,
+          spec: 'Kayu Jati Finishing Natural + Plat Kuningan, Boks Beludru',
+          badges: ['100% Handmade', 'Siap Grosir'],
+          story: 'Dirancang khusus sebagai cendera mata resmi instansi, hotel, dan seminar. Ornamen lengkung Pinto Aceh dipahat halus merepresentasikan kehormatan bagi penerimanya.',
+          visualType: 'plaque',
+          accent: '#3B2F2F',
+          baseClicks: 13
+        },
+        {
+          id: 'prd-07',
+          name: 'Kue Bhoi & Keukarah Hampers Tin 400g',
+          category: 'Kuliner',
+          region: 'Sabang',
+          umkmId: 'umkm-bakpia-sabang',
+          priceRetail: 58000,
+          priceWholesale: 47000,
+          minWholesale: 12,
+          weightGram: 450,
+          spec: 'Kaleng Kedap Udara Elegan, Tanpa Pengawet, Tahan 45 Hari',
+          badges: ['Halal', 'P-IRT'],
+          story: 'Kue Bhoi beraroma pandan dan Keukarah renyah berbentuk sarang burung selalu hadir dalam hantaran adat peusijuek dan silaturahmi lebaran keluarga Aceh.',
+          visualType: 'pastry',
+          accent: '#A66E38',
+          baseClicks: 6
+        },
+        {
+          id: 'prd-08',
+          name: 'Kemeja Tenun Etnik Modern Kupiah Meukeutop',
+          category: 'Fesyen',
+          region: 'Aceh Besar',
+          umkmId: 'umkm-tenun-nyak',
+          priceRetail: 295000,
+          priceWholesale: 250000,
+          minWholesale: 8,
+          weightGram: 320,
+          spec: 'Katun Toyobo Kombinasi Aksen Tenun Aceh, Ukuran S - XXL',
+          badges: ['100% Handmade', 'Siap Grosir'],
+          story: 'Memadukan siluet kemeja kontemporer favorit Gen Z dan profesional muda dengan aksen motif geometris Kupiah Meukeutop yang sarat makna persatuan adat dan agama.',
+          visualType: 'shirt',
+          accent: '#1E6F50',
+          baseClicks: 15
+        }
+      ];
+
+      /* Konfigurasi vercel.json (6 Security Headers + 2 Cross-Origin Isolation Headers) */
+      const VERCEL_CONFIG_JSON = JSON.stringify({
+        headers: [
+          {
+            source: '/(.*)',
+            headers: [
+              {
+                key: 'Content-Security-Policy',
+                value: "default-src 'self'; script-src 'self' https://cdn.tailwindcss.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://placehold.co; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+              },
+              { key: 'X-Frame-Options', value: 'DENY' },
+              { key: 'X-Content-Type-Options', value: 'nosniff' },
+              { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+              { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+              { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
+              { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+              { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' }
+            ]
+          }
+        ]
+      }, null, 2);
+
+      /* -------------------------------------------------------
+         2. STATE APLIKASI & LOCAL STORAGE AMAN
+         ------------------------------------------------------- */
+      const STORAGE_KEYS = {
+        CLICKS: 'pintokarya_analytics_v1',
+        HAMPERS: 'pintokarya_hampers_v1',
+        MITRA: 'pintokarya_mitra_v1'
+      };
+
+      const state = {
+        search: '',
+        category: 'Semua',
+        region: 'Semua',
+        umkmFilter: null,
+        selectedProduct: null,
+        clicks: loadStorage(STORAGE_KEYS.CLICKS, {}),
+        hampers: loadStorage(STORAGE_KEYS.HAMPERS, []),
+        registeredMitra: loadStorage(STORAGE_KEYS.MITRA, [])
+      };
+
+      function loadStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function saveStorage(key, data) {
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch (err) {
+          /* Abaikan jika kuota storage penuh / private mode */
+        }
+      }
+
+      /* -------------------------------------------------------
+         3. UTILITAS PEMFORMATAN & HELPER DOM ANTI-XSS
+         ------------------------------------------------------- */
+      function formatRupiah(amount) {
+        return 'Rp ' + Number(amount).toLocaleString('id-ID');
+      }
+
+      function getUmkmById(id) {
+        return UMKM_LIST.find(function (u) { return u.id === id; }) || UMKM_LIST[0];
+      }
+
+      function getProductClicks(product) {
+        const extra = Number(state.clicks[product.id] || 0);
+        return product.baseClicks + extra;
+      }
+
+      function incrementProductClick(productId) {
+        state.clicks[productId] = Number(state.clicks[productId] || 0) + 1;
+        saveStorage(STORAGE_KEYS.CLICKS, state.clicks);
+      }
+
+      function clearElement(el) {
+        while (el.firstChild) {
+          el.removeChild(el.firstChild);
+        }
+      }
+
+      function createEl(tag, className, text) {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        if (typeof text === 'string') el.textContent = text;
+        return el;
+      }
+
+      /* Toast Notification (Tanpa alert / confirm) */
+      function showToast(message, type) {
+        const container = document.getElementById('toast-container');
+        const toast = createEl(
+          'div',
+          'pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl border text-sm font-medium transition-all duration-300 ' +
+            (type === 'error'
+              ? 'bg-red-50 border-red-200 text-red-800'
+              : 'bg-emeraldDeep border-pintoGold/50 text-ivory')
+        );
+        const dot = createEl('span', 'w-2.5 h-2.5 rounded-full shrink-0 ' + (type === 'error' ? 'bg-red-500' : 'bg-pintoGold'));
+        const txt = createEl('span', 'leading-snug', message);
+        toast.appendChild(dot);
+        toast.appendChild(txt);
+        container.appendChild(toast);
+
+        setTimeout(function () {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          setTimeout(function () {
+            if (toast.parentNode) toast.parentNode.removeChild(toast);
+          }, 300);
+        }, 3200);
+      }
+
+      /* Pembuat Ilustrasi SVG Produk yang Tajam & Tanpa Broken Image */
+      function createProductSvg(type, accentColor) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 200 160');
+        svg.setAttribute('class', 'w-full h-full');
+        svg.setAttribute('aria-hidden', 'true');
+
+        const bg = document.createElementNS(ns, 'rect');
+        bg.setAttribute('width', '200');
+        bg.setAttribute('height', '160');
+        bg.setAttribute('rx', '16');
+        bg.setAttribute('fill', '#FAF8F5');
+        svg.appendChild(bg);
+
+        /* Lengkungan Pinto Latar Belakang */
+        const arch = document.createElementNS(ns, 'path');
+        arch.setAttribute('d', 'M100 18 C66 18 48 44 48 80 L48 142 L152 142 L152 80 C152 44 134 18 100 18 Z');
+        arch.setAttribute('fill', accentColor);
+        arch.setAttribute('fill-opacity', '0.10');
+        arch.setAttribute('stroke', '#C89B3C');
+        arch.setAttribute('stroke-width', '1.5');
+        svg.appendChild(arch);
+
+        /* Ikon Utama per Jenis Produk */
+        const iconPath = document.createElementNS(ns, 'path');
+        iconPath.setAttribute('fill', accentColor);
+        iconPath.setAttribute('fill-opacity', '0.9');
+
+        if (type === 'coffee') {
+          iconPath.setAttribute('d', 'M68 48 H132 L124 126 H76 Z');
+          const label = document.createElementNS(ns, 'rect');
+          label.setAttribute('x', '82'); label.setAttribute('y', '68'); label.setAttribute('width', '36'); label.setAttribute('height', '36'); label.setAttribute('rx', '6'); label.setAttribute('fill', '#C89B3C');
+          svg.appendChild(iconPath);
+          svg.appendChild(label);
+        } else if (type === 'culinary' || type === 'pastry') {
+          iconPath.setAttribute('d', 'M56 88 C56 64 76 52 100 52 C124 52 144 64 144 88 Z');
+          const base = document.createElementNS(ns, 'rect');
+          base.setAttribute('x', '50'); base.setAttribute('y', '92'); base.setAttribute('width', '100'); base.setAttribute('height', '18'); base.setAttribute('rx', '9'); base.setAttribute('fill', '#C89B3C');
+          svg.appendChild(iconPath);
+          svg.appendChild(base);
+        } else if (type === 'fashion' || type === 'shirt') {
+          iconPath.setAttribute('d', 'M72 44 L100 58 L128 44 L144 64 L130 78 L124 72 V126 H76 V72 L70 78 L56 64 Z');
+          const trim = document.createElementNS(ns, 'path');
+          trim.setAttribute('d', 'M100 58 V126'); trim.setAttribute('stroke', '#C89B3C'); trim.setAttribute('stroke-width', '3');
+          svg.appendChild(iconPath);
+          svg.appendChild(trim);
+        } else if (type === 'syrup') {
+          iconPath.setAttribute('d', 'M90 38 H110 V54 L124 72 V126 H76 V72 L90 54 Z');
+          const band = document.createElementNS(ns, 'rect');
+          band.setAttribute('x', '78'); band.setAttribute('y', '82'); band.setAttribute('width', '44'); band.setAttribute('height', '24'); band.setAttribute('fill', '#14362B');
+          svg.appendChild(iconPath);
+          svg.appendChild(band);
+        } else {
+          /* Craft / Plaque */
+          iconPath.setAttribute('d', 'M66 54 H134 V116 H66 Z');
+          const diamond = document.createElementNS(ns, 'path');
+          diamond.setAttribute('d', 'M100 66 L116 85 L100 104 L84 85 Z'); diamond.setAttribute('fill', '#C89B3C');
+          svg.appendChild(iconPath);
+          svg.appendChild(diamond);
+        }
+
+        return svg;
+      }
+
+      /* -------------------------------------------------------
+         4. RENDER KATALOG & FILTER CEPAT
+         ------------------------------------------------------- */
+      const CATEGORIES = ['Semua', 'Kopi & Minuman', 'Kuliner', 'Kriya', 'Fesyen'];
+
+      function renderCategoryChips() {
+        const container = document.getElementById('category-chips');
+        clearElement(container);
+
+        CATEGORIES.forEach(function (cat) {
+          const active = state.category === cat;
+          const btn = createEl(
+            'button',
+            'px-3.5 py-1.5 rounded-full text-xs font-semibold transition border ' +
+              (active
+                ? 'bg-emeraldDeep text-pintoGold border-emeraldDeep'
+                : 'bg-ivory text-mutedSage border-softBorder hover:border-pintoGold hover:text-emeraldDeep'),
+            cat
+          );
+          btn.type = 'button';
+          btn.addEventListener('click', function () {
+            state.category = cat;
+            document.getElementById('filter-category').value = cat;
+            renderCategoryChips();
+            renderCatalog();
+          });
+          container.appendChild(btn);
+        });
+
+        if (state.umkmFilter) {
+          const umkm = getUmkmById(state.umkmFilter);
+          const chip = createEl(
+            'button',
+            'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-pintoGold/20 text-emeraldDeep border border-pintoGold flex items-center gap-1.5',
+            'UMKM: ' + umkm.name + ' ×'
+          );
+          chip.type = 'button';
+          chip.addEventListener('click', function () {
+            state.umkmFilter = null;
+            renderCategoryChips();
+            renderCatalog();
+          });
+          container.appendChild(chip);
+        }
+      }
+
+      function getFilteredProducts() {
+        const keyword = state.search.trim().toLowerCase();
+        return PRODUCTS.filter(function (p) {
+          const umkm = getUmkmById(p.umkmId);
+          const matchCat = state.category === 'Semua' || p.category === state.category;
+          const matchReg = state.region === 'Semua' || p.region === state.region;
+          const matchUmkm = !state.umkmFilter || p.umkmId === state.umkmFilter;
+          const matchKey =
+            !keyword ||
+            p.name.toLowerCase().includes(keyword) ||
+            p.category.toLowerCase().includes(keyword) ||
+            p.region.toLowerCase().includes(keyword) ||
+            umkm.name.toLowerCase().includes(keyword);
+          return matchCat && matchReg && matchUmkm && matchKey;
+        });
+      }
+
+      function renderCatalog() {
+        const grid = document.getElementById('product-grid');
+        const emptyState = document.getElementById('empty-state');
+        const countLabel = document.getElementById('catalog-count-label');
+        const filtered = getFilteredProducts();
+
+        clearElement(grid);
+        countLabel.textContent = 'Menampilkan ' + filtered.length + ' dari ' + PRODUCTS.length + ' produk';
+        document.getElementById('stat-total-produk').textContent = PRODUCTS.length + '+';
+
+        if (filtered.length === 0) {
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        filtered.forEach(function (product) {
+          const umkm = getUmkmById(product.umkmId);
+          const clicks = getProductClicks(product);
+          const isPopular = clicks >= 12;
+
+          const card = createEl('article', 'product-card bg-white border border-softBorder rounded-2xl overflow-hidden flex flex-col');
+
+          /* Visual & Badge Atas */
+          const visualWrap = createEl('div', 'relative p-3 pb-0 cursor-pointer');
+          visualWrap.addEventListener('click', function () { openProductModal(product); });
+
+          const svgBox = createEl('div', 'w-full h-44 rounded-xl overflow-hidden border border-softBorder/70');
+          svgBox.appendChild(createProductSvg(product.visualType, product.accent));
+          visualWrap.appendChild(svgBox);
+
+          if (isPopular) {
+            const popBadge = createEl('span', 'absolute top-5 left-5 bg-pintoGold text-emeraldDeep text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm', '★ Banyak Diminati');
+            visualWrap.appendChild(popBadge);
+          }
+
+          const regionTag = createEl('span', 'absolute bottom-2.5 right-5 bg-emeraldDeep/90 text-ivory text-[10px] font-semibold px-2.5 py-1 rounded-full', product.region);
+          visualWrap.appendChild(regionTag);
+          card.appendChild(visualWrap);
+
+          /* Konten Kartu */
+          const body = createEl('div', 'p-4 flex-1 flex flex-col justify-between space-y-3');
+
+          const topInfo = createEl('div', 'space-y-1.5');
+          const catLabel = createEl('p', 'text-[11px] font-bold uppercase tracking-wider text-pintoGold', product.category);
+          const title = createEl('h3', 'font-heritage text-lg font-bold text-emeraldDeep leading-snug cursor-pointer hover:text-pintoGold transition', product.name);
+          title.addEventListener('click', function () { openProductModal(product); });
+
+          const umkmText = createEl('p', 'text-xs text-mutedSage', umkm.name + ' • ' + product.weightGram + 'g');
+
+          /* Badge Kurasi & Legalitas */
+          const badgeRow = createEl('div', 'flex flex-wrap gap-1 pt-1');
+          product.badges.forEach(function (b) {
+            const isLegal = b === 'Halal' || b === 'P-IRT';
+            const badgeEl = createEl(
+              'span',
+              'text-[10px] font-semibold px-2 py-0.5 rounded-md ' +
+                (isLegal ? 'bg-emeraldLeaf/10 text-emeraldLeaf' : 'bg-ivory border border-softBorder text-mutedSage'),
+              b
+            );
+            badgeRow.appendChild(badgeEl);
+          });
+
+          topInfo.appendChild(catLabel);
+          topInfo.appendChild(title);
+          topInfo.appendChild(umkmText);
+          topInfo.appendChild(badgeRow);
+          body.appendChild(topInfo);
+
+          /* Harga & Tombol Aksi */
+          const footer = createEl('div', 'pt-3 border-t border-softBorder/70 space-y-2.5');
+          const priceRow = createEl('div', 'flex items-baseline justify-between');
+          const priceEl = createEl('span', 'text-lg font-bold text-emeraldDeep', formatRupiah(product.priceRetail));
+          const grosirEl = createEl('span', 'text-[11px] text-mutedSage', 'Grosir ' + formatRupiah(product.priceWholesale));
+          priceRow.appendChild(priceEl);
+          priceRow.appendChild(grosirEl);
+
+          const btnRow = createEl('div', 'grid grid-cols-2 gap-2');
+          const btnDetail = createEl('button', 'py-2.5 px-3 rounded-xl border border-softBorder hover:border-emeraldDeep text-emeraldDeep text-xs font-semibold transition', 'Detail & Kisah');
+          btnDetail.type = 'button';
+          btnDetail.addEventListener('click', function () { openProductModal(product); });
+
+          const btnAdd = createEl('button', 'py-2.5 px-3 rounded-xl bg-pintoGold hover:bg-pintoGoldHover text-emeraldDeep text-xs font-bold transition active:scale-95', '+ Hampers');
+          btnAdd.type = 'button';
+          btnAdd.addEventListener('click', function () { addToHampers(product.id, 1); });
+
+          btnRow.appendChild(btnDetail);
+          btnRow.appendChild(btnAdd);
+
+          footer.appendChild(priceRow);
+          footer.appendChild(btnRow);
+          body.appendChild(footer);
+
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+      }
+
+      /* -------------------------------------------------------
+         5. RENDER DIREKTORI PROFIL UMKM
+         ------------------------------------------------------- */
+      function renderDirectory() {
+        const grid = document.getElementById('umkm-directory-grid');
+        clearElement(grid);
+
+        UMKM_LIST.forEach(function (umkm) {
+          const productCount = PRODUCTS.filter(function (p) { return p.umkmId === umkm.id; }).length;
+          const card = createEl('div', 'bg-white border border-softBorder rounded-2xl p-5 flex flex-col justify-between space-y-4 hover:border-pintoGold/70 transition');
+
+          const top = createEl('div', 'space-y-2');
+          const head = createEl('div', 'flex items-start justify-between gap-2');
+          const name = createEl('h3', 'font-heritage text-xl font-bold text-emeraldDeep', umkm.name);
+          const since = createEl('span', 'text-[11px] font-semibold bg-ivory border border-softBorder text-mutedSage px-2.5 py-1 rounded-lg shrink-0', 'Sejak ' + umkm.since);
+          head.appendChild(name);
+          head.appendChild(since);
+
+          const loc = createEl('p', 'text-xs font-semibold text-pintoGold', umkm.gampong + ' • ' + umkm.region);
+          const bio = createEl('p', 'text-sm text-mutedSage leading-relaxed', umkm.bio);
+
+          top.appendChild(head);
+          top.appendChild(loc);
+          top.appendChild(bio);
+
+          const bottom = createEl('div', 'pt-3 border-t border-softBorder flex items-center justify-between gap-2');
+          const count = createEl('span', 'text-xs font-semibold text-emeraldLeaf', productCount + ' Produk Terkurasi');
+          const btnFilter = createEl('button', 'text-xs font-bold text-emeraldDeep hover:text-pintoGold transition', 'Lihat Karya →');
+          btnFilter.type = 'button';
+          btnFilter.addEventListener('click', function () {
+            state.umkmFilter = umkm.id;
+            state.category = 'Semua';
+            state.region = 'Semua';
+            document.getElementById('filter-category').value = 'Semua';
+            document.getElementById('filter-region').value = 'Semua';
+            renderCategoryChips();
+            renderCatalog();
+            document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+            showToast('Menampilkan katalog dari ' + umkm.name, 'success');
+          });
+
+          bottom.appendChild(count);
+          bottom.appendChild(btnFilter);
+
+          card.appendChild(top);
+          card.appendChild(bottom);
+          grid.appendChild(card);
+        });
+      }
+
+      /* -------------------------------------------------------
+         6. MODAL DETAIL PRODUK & DIRECT WHATSAPP
+         ------------------------------------------------------- */
+      function openProductModal(product) {
+        state.selectedProduct = product;
+        const umkm = getUmkmById(product.umkmId);
+
+        document.getElementById('modal-product-category').textContent = product.category;
+        document.getElementById('modal-product-region').textContent = product.region;
+        document.getElementById('modal-product-title').textContent = product.name;
+        document.getElementById('modal-product-umkm').textContent = umkm.name;
+        document.getElementById('modal-price-retail').textContent = formatRupiah(product.priceRetail);
+        document.getElementById('modal-price-wholesale').textContent = formatRupiah(product.priceWholesale);
+        document.getElementById('modal-wholesale-min').textContent = 'Grosir (Min. ' + product.minWholesale + ' pcs)';
+        document.getElementById('modal-weight').textContent = product.weightGram + ' gram (' + (product.weightGram / 1000).toFixed(2) + ' kg)';
+        document.getElementById('modal-spec').textContent = product.spec;
+        document.getElementById('modal-clicks').textContent = getProductClicks(product) + ' kali diminati';
+        document.getElementById('modal-story').textContent = product.story;
+        document.getElementById('modal-umkm-bio').textContent = umkm.bio;
+        document.getElementById('modal-umkm-location').textContent = umkm.gampong;
+
+        const visualBox = document.getElementById('modal-product-visual');
+        clearElement(visualBox);
+        visualBox.appendChild(createProductSvg(product.visualType, product.accent));
+
+        const badgesBox = document.getElementById('modal-product-badges');
+        clearElement(badgesBox);
+        product.badges.forEach(function (b) {
+          const isLegal = b === 'Halal' || b === 'P-IRT';
+          const badgeEl = createEl(
+            'span',
+            'text-xs font-semibold px-2.5 py-1 rounded-lg ' +
+              (isLegal ? 'bg-emeraldLeaf/10 text-emeraldLeaf' : 'bg-ivory border border-softBorder text-mutedSage'),
+            b
+          );
+          badgesBox.appendChild(badgeEl);
+        });
+
+        const modal = document.getElementById('product-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeProductModal() {
+        const modal = document.getElementById('product-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function triggerDirectWhatsApp(product) {
+        const umkm = getUmkmById(product.umkmId);
+        incrementProductClick(product.id);
+        document.getElementById('modal-clicks').textContent = getProductClicks(product) + ' kali diminati';
+        renderCatalog();
+
+        const message =
+          'Assalamualaikum ' + umkm.name + ',\n' +
+          'Saya tertarik memesan produk "' + product.name + '" yang saya lihat di etalase PintoKarya.\n' +
+          'Mohon informasi ketersediaan stok dan pengiriman. Terima kasih.';
+        const waUrl = 'https://wa.me/' + encodeURIComponent(umkm.wa) + '?text=' + encodeURIComponent(message);
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        showToast('Membuka WhatsApp resmi ' + umkm.name, 'success');
+      }
+
+      /* -------------------------------------------------------
+         7. KERANJANG HAMPERS & GENERATOR PENAWARAN PDF
+         ------------------------------------------------------- */
+      function addToHampers(productId, qtyToAdd) {
+        const existing = state.hampers.find(function (item) { return item.productId === productId; });
+        if (existing) {
+          existing.qty += qtyToAdd;
+        } else {
+          state.hampers.push({ productId: productId, qty: qtyToAdd });
+        }
+        saveStorage(STORAGE_KEYS.HAMPERS, state.hampers);
+        updateHampersBadge();
+        const product = PRODUCTS.find(function (p) { return p.id === productId; });
+        showToast('"' + product.name + '" ditambahkan ke Paket Hampers', 'success');
+      }
+
+      function updateHampersQty(productId, delta) {
+        const idx = state.hampers.findIndex(function (item) { return item.productId === productId; });
+        if (idx === -1) return;
+        state.hampers[idx].qty += delta;
+        if (state.hampers[idx].qty <= 0) {
+          state.hampers.splice(idx, 1);
+        }
+        saveStorage(STORAGE_KEYS.HAMPERS, state.hampers);
+        updateHampersBadge();
+        renderHampersModal();
+      }
+
+      function updateHampersBadge() {
+        const totalQty = state.hampers.reduce(function (sum, item) { return sum + item.qty; }, 0);
+        document.getElementById('hampers-badge-count').textContent = String(totalQty);
+      }
+
+      function calculateHampersSummary() {
+        let totalPrice = 0;
+        let totalWeightGram = 0;
+        const rows = [];
+
+        state.hampers.forEach(function (item) {
+          const p = PRODUCTS.find(function (prod) { return prod.id === item.productId; });
+          if (!p) return;
+          const isWholesale = item.qty >= p.minWholesale;
+          const unitPrice = isWholesale ? p.priceWholesale : p.priceRetail;
+          const subtotal = unitPrice * item.qty;
+          const weightGram = p.weightGram * item.qty;
+          totalPrice += subtotal;
+          totalWeightGram += weightGram;
+          rows.push({
+            product: p,
+            umkm: getUmkmById(p.umkmId),
+            qty: item.qty,
+            unitPrice: unitPrice,
+            isWholesale: isWholesale,
+            subtotal: subtotal,
+            weightKg: weightGram / 1000
+          });
+        });
+
+        return {
+          rows: rows,
+          totalPrice: totalPrice,
+          totalWeightKg: totalWeightGram / 1000
+        };
+      }
+
+      function renderHampersModal() {
+        const container = document.getElementById('hampers-items-container');
+        clearElement(container);
+        const summary = calculateHampersSummary();
+
+        document.getElementById('hampers-total-price').textContent = formatRupiah(summary.totalPrice);
+        document.getElementById('hampers-total-weight').textContent = summary.totalWeightKg.toFixed(2).replace('.', ',') + ' kg';
+
+        if (summary.rows.length === 0) {
+          const empty = createEl('p', 'text-sm text-mutedSage bg-ivory border border-softBorder rounded-2xl p-6 text-center', 'Belum ada produk di keranjang hampers. Pilih produk dari katalog terlebih dahulu.');
+          container.appendChild(empty);
+          return;
+        }
+
+        summary.rows.forEach(function (row) {
+          const itemBox = createEl('div', 'flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-ivory/70 border border-softBorder rounded-2xl p-4');
+
+          const info = createEl('div', 'space-y-0.5');
+          const name = createEl('p', 'font-semibold text-sm text-emeraldDeep', row.product.name);
+          const meta = createEl(
+            'p',
+            'text-xs text-mutedSage',
+            formatRupiah(row.unitPrice) + (row.isWholesale ? ' (Harga Grosir)' : ' (Harga Ritel)') + ' • ' + row.weightKg.toFixed(2) + ' kg'
+          );
+          info.appendChild(name);
+          info.appendChild(meta);
+
+          const controls = createEl('div', 'flex items-center justify-between sm:justify-end gap-3');
+          const qtyWrap = createEl('div', 'inline-flex items-center border border-softBorder bg-white rounded-xl overflow-hidden');
+
+          const btnMinus = createEl('button', 'px-3 py-1.5 text-sm font-bold text-emeraldDeep hover:bg-ivory transition', '−');
+          btnMinus.type = 'button';
+          btnMinus.addEventListener('click', function () { updateHampersQty(row.product.id, -1); });
+
+          const qtyVal = createEl('span', 'px-3 py-1.5 text-sm font-bold text-charcoalPine min-w-[36px] text-center', String(row.qty));
+
+          const btnPlus = createEl('button', 'px-3 py-1.5 text-sm font-bold text-emeraldDeep hover:bg-ivory transition', '+');
+          btnPlus.type = 'button';
+          btnPlus.addEventListener('click', function () { updateHampersQty(row.product.id, 1); });
+
+          qtyWrap.appendChild(btnMinus);
+          qtyWrap.appendChild(qtyVal);
+          qtyWrap.appendChild(btnPlus);
+
+          const sub = createEl('span', 'text-sm font-bold text-emeraldDeep min-w-[96px] text-right', formatRupiah(row.subtotal));
+
+          controls.appendChild(qtyWrap);
+          controls.appendChild(sub);
+
+          itemBox.appendChild(info);
+          itemBox.appendChild(controls);
+          container.appendChild(itemBox);
+        });
+      }
+
+      function generateAndPrintQuotation() {
+        const summary = calculateHampersSummary();
+        if (summary.rows.length === 0) {
+          showToast('Tambahkan minimal 1 produk sebelum mencetak penawaran PDF.', 'error');
+          return;
+        }
+        const orgName = document.getElementById('quote-org').value.trim();
+        const picName = document.getElementById('quote-contact').value.trim() || '-';
+
+        if (orgName.length < 2) {
+          showToast('Mohon isi Nama Instansi atau Pemesan terlebih dahulu.', 'error');
+          document.getElementById('quote-org').focus();
+          return;
+        }
+
+        const now = new Date();
+        const docNo = 'PK/HMP/' + now.getFullYear() + '/' + String(now.getTime()).slice(-5);
+        document.getElementById('print-doc-no').textContent = 'No: ' + docNo;
+        document.getElementById('print-doc-date').textContent = 'Tanggal: ' + now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+        document.getElementById('print-org-name').textContent = orgName;
+        document.getElementById('print-pic-name').textContent = picName;
+        document.getElementById('print-total-weight').textContent = summary.totalWeightKg.toFixed(2).replace('.', ',') + ' kg';
+        document.getElementById('print-total-price').textContent = formatRupiah(summary.totalPrice);
+
+        const tbody = document.getElementById('print-table-body');
+        clearElement(tbody);
+
+        summary.rows.forEach(function (row, index) {
+          const tr = document.createElement('tr');
+          const cells = [
+            { text: String(index + 1), align: 'left' },
+            { text: row.product.name + ' (' + row.umkm.name + ')', align: 'left' },
+            { text: String(row.qty), align: 'center' },
+            { text: formatRupiah(row.unitPrice), align: 'right' },
+            { text: row.weightKg.toFixed(2), align: 'right' },
+            { text: formatRupiah(row.subtotal), align: 'right' }
+          ];
+          cells.forEach(function (c) {
+            const td = document.createElement('td');
+            td.style.padding = '8px';
+            td.style.border = '1px solid #E7E2D8';
+            td.style.textAlign = c.align;
+            td.textContent = c.text;
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+
+        window.print();
+      }
+
+      /* -------------------------------------------------------
+         8. FORMULIR PENDAFTARAN MITRA UMKM (VALIDASI KETAT)
+         ------------------------------------------------------- */
+      function renderRegisteredMitra() {
+        const container = document.getElementById('registered-mitra-list');
+        clearElement(container);
+        if (state.registeredMitra.length === 0) {
+          container.appendChild(createEl('p', 'italic text-ivory/60', 'Belum ada pengajuan baru pada sesi ini.'));
+          return;
+        }
+        state.registeredMitra.slice(0, 4).forEach(function (m) {
+          const item = createEl('div', 'bg-white/10 border border-pintoGold/30 rounded-xl px-3 py-2');
+          const line1 = createEl('p', 'font-semibold text-white', m.brand + ' (' + m.region + ')');
+          const line2 = createEl('p', 'text-[11px] text-ivory/75', m.owner + ' • ' + m.category);
+          item.appendChild(line1);
+          item.appendChild(line2);
+          container.appendChild(item);
+        });
+      }
+
+      function setFieldError(id, msg) {
+        const el = document.getElementById(id);
+        if (msg) {
+          el.textContent = msg;
+          el.classList.remove('hidden');
+        } else {
+          el.textContent = '';
+          el.classList.add('hidden');
+        }
+      }
+
+      function handleMitraSubmit(e) {
+        e.preventDefault();
+        const brand = document.getElementById('mitra-brand').value.trim();
+        const owner = document.getElementById('mitra-owner').value.trim();
+        const region = document.getElementById('mitra-region').value.trim();
+        const category = document.getElementById('mitra-category').value.trim();
+        const wa = document.getElementById('mitra-wa').value.trim();
+        const legal = document.getElementById('mitra-legal').value.trim();
+        const story = document.getElementById('mitra-story').value.trim();
+
+        const waRegex = /^(08|628|\+628)[0-9]{8,12}$/;
+        let valid = true;
+
+        if (brand.length < 3 || brand.length > 60) {
+          setFieldError('err-brand', 'Nama usaha wajib 3–60 karakter.');
+          valid = false;
+        } else setFieldError('err-brand', '');
+
+        if (owner.length < 3 || owner.length > 50) {
+          setFieldError('err-owner', 'Nama pemilik wajib 3–50 karakter.');
+          valid = false;
+        } else setFieldError('err-owner', '');
+
+        if (!region) {
+          setFieldError('err-region', 'Pilih Kabupaten/Kota asal di Aceh.');
+          valid = false;
+        } else setFieldError('err-region', '');
+
+        if (!category) {
+          setFieldError('err-category', 'Pilih kategori produk utama.');
+          valid = false;
+        } else setFieldError('err-category', '');
+
+        if (!waRegex.test(wa)) {
+          setFieldError('err-wa', 'Format WA tidak valid (awali 08 / 628, 10–15 digit).');
+          valid = false;
+        } else setFieldError('err-wa', '');
+
+        if (story.length < 20 || story.length > 280) {
+          setFieldError('err-story', 'Kisah produk wajib 20–280 karakter.');
+          valid = false;
+        } else setFieldError('err-story', '');
+
+        if (!valid) {
+          showToast('Periksa kembali isian formulir pendaftaran mitra.', 'error');
+          return;
+        }
+
+        state.registeredMitra.unshift({ brand, owner, region, category, wa, legal, story });
+        saveStorage(STORAGE_KEYS.MITRA, state.registeredMitra);
+        renderRegisteredMitra();
+
+        document.getElementById('mitra-form').reset();
+        document.getElementById('story-char-count').textContent = '0 / 280';
+        showToast('Pengajuan mitra "' + brand + '" berhasil dicatat untuk kurasi!', 'success');
+      }
+
+      /* -------------------------------------------------------
+         9. EVENT LISTENERS & INISIALISASI
+         ------------------------------------------------------- */
+      function openModal(id) {
+        const el = document.getElementById(id);
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      function copyVercelJson() {
+        const textarea = document.createElement('textarea');
+        textarea.value = VERCEL_CONFIG_JSON;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('Konfigurasi vercel.json berhasil disalin ke clipboard.', 'success');
+        } catch (err) {
+          showToast('Gagal menyalin otomatis. Silakan salin teks secara manual.', 'error');
+        }
+        document.body.removeChild(textarea);
+      }
+
+      function init() {
+        document.getElementById('vercel-json-preview').textContent = VERCEL_CONFIG_JSON;
+        renderCategoryChips();
+        renderCatalog();
+        renderDirectory();
+        renderRegisteredMitra();
+        updateHampersBadge();
+
+        /* Menu Mobile */
+        const mobileBtn = document.getElementById('btn-mobile-menu');
+        const mobilePanel = document.getElementById('mobile-menu-panel');
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobilePanel.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobilePanel.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        /* Pencarian & Filter */
+        document.getElementById('search-input').addEventListener('input', function (e) {
+          state.search = e.target.value;
+          renderCatalog();
+        });
+        document.getElementById('filter-category').addEventListener('change', function (e) {
+          state.category = e.target.value;
+          renderCategoryChips();
+          renderCatalog();
+        });
+        document.getElementById('filter-region').addEventListener('change', function (e) {
+          state.region = e.target.value;
+          renderCatalog();
+        });
+
+        function resetFilters() {
+          state.search = '';
+          state.category = 'Semua';
+          state.region = 'Semua';
+          state.umkmFilter = null;
+          document.getElementById('search-input').value = '';
+          document.getElementById('filter-category').value = 'Semua';
+          document.getElementById('filter-region').value = 'Semua';
+          renderCategoryChips();
+          renderCatalog();
+        }
+        document.getElementById('btn-reset-filter').addEventListener('click', resetFilters);
+        document.getElementById('btn-empty-reset').addEventListener('click', resetFilters);
+
+        /* Modal Produk */
+        document.getElementById('btn-close-product-modal').addEventListener('click', closeProductModal);
+        document.getElementById('product-modal').addEventListener('click', function (e) {
+          if (e.target.id === 'product-modal') closeProductModal();
+        });
+        document.getElementById('btn-modal-wa').addEventListener('click', function () {
+          if (state.selectedProduct) triggerDirectWhatsApp(state.selectedProduct);
+        });
+        document.getElementById('btn-modal-add-hampers').addEventListener('click', function () {
+          if (state.selectedProduct) {
+            addToHampers(state.selectedProduct.id, 1);
+            closeProductModal();
+          }
+        });
+
+        /* Modal Hampers */
+        function openHampers() {
+          renderHampersModal();
+          openModal('hampers-modal');
+        }
+        document.getElementById('btn-open-hampers').addEventListener('click', openHampers);
+        document.getElementById('btn-hero-hampers').addEventListener('click', openHampers);
+        document.getElementById('btn-footer-hampers').addEventListener('click', openHampers);
+        document.getElementById('btn-close-hampers').addEventListener('click', function () { closeModal('hampers-modal'); });
+        document.getElementById('hampers-modal').addEventListener('click', function (e) {
+          if (e.target.id === 'hampers-modal') closeModal('hampers-modal');
+        });
+        document.getElementById('btn-clear-hampers').addEventListener('click', function () {
+          state.hampers = [];
+          saveStorage(STORAGE_KEYS.HAMPERS, []);
+          updateHampersBadge();
+          renderHampersModal();
+          showToast('Keranjang hampers telah dikosongkan.', 'success');
+        });
+        document.getElementById('btn-print-pdf').addEventListener('click', generateAndPrintQuotation);
+        document.getElementById('btn-hampers-wa').addEventListener('click', function () {
+          const summary = calculateHampersSummary();
+          if (summary.rows.length === 0) {
+            showToast('Tambahkan produk terlebih dahulu untuk konsultasi hampers.', 'error');
+            return;
+          }
+          const org = document.getElementById('quote-org').value.trim() || 'Calon Pemesan';
+          const lines = summary.rows.map(function (r) {
+            return '- ' + r.product.name + ' x ' + r.qty + ' (' + formatRupiah(r.subtotal) + ')';
+          }).join('\n');
+          const msg = 'Halo Tim Kurasi PintoKarya,\nSaya dari ' + org + ' ingin berkonsultasi paket hampers:\n' + lines + '\nEstimasi Total: ' + formatRupiah(summary.totalPrice) + ' (' + summary.totalWeightKg.toFixed(2) + ' kg).';
+          window.open('https://wa.me/6281269001101?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+        });
+
+        /* Modal Deploy / vercel.json */
+        function openDeploy() { openModal('deploy-modal'); }
+        document.getElementById('btn-open-deploy-desktop').addEventListener('click', openDeploy);
+        document.getElementById('btn-open-deploy-mobile').addEventListener('click', function () {
+          mobilePanel.classList.add('hidden');
+          openDeploy();
+        });
+        document.getElementById('btn-footer-deploy').addEventListener('click', openDeploy);
+        document.getElementById('btn-close-deploy').addEventListener('click', function () { closeModal('deploy-modal'); });
+        document.getElementById('deploy-modal').addEventListener('click', function (e) {
+          if (e.target.id === 'deploy-modal') closeModal('deploy-modal');
+        });
+        document.getElementById('btn-copy-vercel').addEventListener('click', copyVercelJson);
+
+        /* Form Mitra */
+        document.getElementById('mitra-story').addEventListener('input', function (e) {
+          document.getElementById('story-char-count').textContent = e.target.value.length + ' / 280';
+        });
+        document.getElementById('mitra-form').addEventListener('submit', handleMitraSubmit);
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
